@@ -21,6 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         addTodoToUI(input.value);
         addTodoToStorage(input.value);
+
+        input.value=""
     }
     function addTodoToUI(values) {
         let listItem = document.createElement("li");
@@ -29,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let text = document.createElement("p");
         text.classList.add("text");
         text.textContent = values
-
+        
         let settings = document.createElement("div");
         settings.classList.add("settings");
 
@@ -50,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
         settings.append(delIcon, editIcon);
         listItem.append(text, settings);
         list.appendChild(listItem);
-
 
         delIcon.addEventListener("click", (e) => {
             let parentElement = e.target.closest(".list-item");
@@ -81,6 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         })
 
     }
+    
     let clear = document.querySelector(".clear");
     
     clear.addEventListener("click", clearAll);
